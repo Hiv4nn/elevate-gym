@@ -248,25 +248,6 @@
       },
       { passive: true }
     );
-
-    // Resaltar sección activa en nav
-    const sections = $$('main section[id]');
-    const navLinks = $$('.main-nav .nav-link');
-    if ('IntersectionObserver' in window && sections.length && navLinks.length) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const id = entry.target.id;
-            navLinks.forEach((link) => {
-              link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-            });
-          }
-        },
-        { rootMargin: '-40% 0px -50% 0px' }
-      );
-      sections.forEach((sec) => observer.observe(sec));
-    }
   }
 
   /* ----------------------------------------------------------------------
@@ -286,10 +267,7 @@
           <span class="badge-burgundy space-media-tag">${escapeHtml(space.badge)}</span>
         </div>
         <div class="space-body">
-          <div>
-            <h3 class="space-title">${escapeHtml(space.title)}</h3>
-            <p class="space-subtitle">${escapeHtml(space.subtitle)}</p>
-          </div>
+          <h3 class="space-title">${escapeHtml(space.title)}</h3>
           <p class="space-desc">${escapeHtml(space.description)}</p>
           <ul class="space-list">
             ${space.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
@@ -297,10 +275,10 @@
           <div class="space-footer">
             ${
               space.ctaFilter
-                ? `<button type="button" class="btn btn-burgundy" data-jump-plan="${escapeHtml(
+                ? `<a href="planes.html?categoria=${encodeURIComponent(
                     space.ctaFilter
-                  )}">${escapeHtml(space.ctaLabel)}</button>`
-                : `<a href="${escapeHtml(space.ctaTarget)}" class="btn btn-burgundy">${escapeHtml(
+                  )}" class="btn btn-burgundy">${escapeHtml(space.ctaLabel)}</a>`
+                : `<a href="horario.html" class="btn btn-burgundy">${escapeHtml(
                     space.ctaLabel
                   )}</a>`
             }
@@ -310,14 +288,6 @@
     `
       )
       .join('');
-
-    $$('[data-jump-plan]', grid).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.jumpPlan;
-        selectPlanTab(cat);
-        $('#planes')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
   }
 
   function renderDisciplines() {
@@ -341,39 +311,22 @@
               ${bars}
             </div>
           </div>
-          <div>
-            <h3 class="discipline-name">${escapeHtml(disc.name)}</h3>
-            <p class="discipline-focus">${escapeHtml(disc.focus)}</p>
-          </div>
+          <h3 class="discipline-name">${escapeHtml(disc.name)}</h3>
           <p class="discipline-desc">${escapeHtml(disc.description)}</p>
           <div class="discipline-meta">
-            <span>${escapeHtml(disc.duration)} · Coach: ${escapeHtml(disc.coach)}</span>
+            <span>${escapeHtml(disc.duration)} · ${escapeHtml(disc.coach)}</span>
             ${
               disc.filterableInSchedule
-                ? `<button type="button" class="btn btn-ghost btn-xs" data-filter-disc="${escapeHtml(
+                ? `<a href="horario.html?disciplina=${encodeURIComponent(
                     disc.id
-                  )}">Ver horarios →</button>`
-                : `<button type="button" class="btn btn-ghost btn-xs" data-jump-plan="functional-gym">Ver pases →</button>`
+                  )}" class="btn btn-ghost btn-xs">Ver horarios →</a>`
+                : `<a href="planes.html?categoria=functional-gym" class="btn btn-ghost btn-xs">Ver pases →</a>`
             }
           </div>
         </article>
       `;
       })
       .join('');
-
-    $$('[data-filter-disc]', grid).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyScheduleFilter({ discipline: btn.dataset.filterDisc, coach: 'all', period: 'all' });
-        $('#horario')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    $$('[data-jump-plan]', grid).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectPlanTab(btn.dataset.jumpPlan);
-        $('#planes')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
   }
 
   /* ----------------------------------------------------------------------
@@ -406,6 +359,15 @@
   }
 
   function initScheduleControls() {
+    const params = new URLSearchParams(window.location.search);
+    const paramDisc = params.get('disciplina');
+    const paramCoach = params.get('coach');
+    const paramPeriod = params.get('jornada');
+
+    if (paramDisc) state.scheduleFilters.discipline = paramDisc;
+    if (paramCoach) state.scheduleFilters.coach = paramCoach;
+    if (paramPeriod === 'AM' || paramPeriod === 'PM') state.scheduleFilters.period = paramPeriod;
+
     const discContainer = $('#schedule-discipline-filters');
     if (discContainer) {
       const options = [
@@ -438,12 +400,14 @@
 
     const coachSelect = $('#schedule-coach-select');
     if (coachSelect) {
+      coachSelect.value = state.scheduleFilters.coach;
       coachSelect.addEventListener('change', () => {
         applyScheduleFilter({ coach: coachSelect.value });
       });
     }
 
     $$('[data-period]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.period === state.scheduleFilters.period);
       btn.addEventListener('click', () => {
         applyScheduleFilter({ period: btn.dataset.period });
       });
@@ -870,6 +834,11 @@
     $$('#plan-filter-tabs .plan-tab').forEach((tab) => {
       tab.addEventListener('click', () => selectPlanTab(tab.dataset.planFilter));
     });
+
+    const catParam = new URLSearchParams(window.location.search).get('categoria');
+    if (catParam && ['functional-gym', 'sweat-room', 'all-access'].includes(catParam)) {
+      selectPlanTab(catParam);
+    }
   }
 
   /* ----------------------------------------------------------------------
@@ -915,23 +884,16 @@
                   )} ↗</a>`
                 : `<span class="coach-handle">${classes.length} sesiones / sem</span>`
             }
-            <button type="button" class="btn btn-ghost btn-xs" data-coach-filter="${escapeHtml(
+            <a href="horario.html?coach=${encodeURIComponent(
               coach.id
-            )}">
+            )}" class="btn btn-ghost btn-xs">
               Ver sus clases →
-            </button>
+            </a>
           </div>
         </article>
       `;
       })
       .join('');
-
-    $$('[data-coach-filter]', grid).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyScheduleFilter({ discipline: 'all', coach: btn.dataset.coachFilter, period: 'all' });
-        $('#horario')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
   }
 
   function renderPartners() {
@@ -1583,9 +1545,110 @@
   }
 
   /* ----------------------------------------------------------------------
+     Overlay compartido entre páginas (WhatsApp FAB, Toast & Modales <dialog>)
+     ---------------------------------------------------------------------- */
+  function ensureSharedOverlay() {
+    if (!$('.whatsapp-fab')) {
+      const fab = document.createElement('a');
+      fab.href = buildWhatsAppUrl(
+        'Hola Elevate Lab®, quisiera información sobre horarios y planes.'
+      );
+      fab.target = '_blank';
+      fab.rel = 'noopener noreferrer';
+      fab.className = 'whatsapp-fab';
+      fab.setAttribute('aria-label', 'Contactar a Elevate Lab por WhatsApp');
+      fab.title = `WhatsApp ${DATA.studio.whatsappDisplay}`;
+      fab.innerHTML =
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.39 1.3-1.93 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>';
+      document.body.appendChild(fab);
+    }
+
+    if (!$('#toast-region')) {
+      const region = document.createElement('div');
+      region.id = 'toast-region';
+      region.className = 'toast-region';
+      region.setAttribute('aria-live', 'polite');
+      region.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(region);
+    }
+
+    if (!$('#booking-dialog')) {
+      const booking = document.createElement('dialog');
+      booking.id = 'booking-dialog';
+      booking.className = 'elevate-dialog';
+      booking.setAttribute('aria-labelledby', 'booking-dialog-title');
+      booking.innerHTML = `
+        <div class="dialog-shell">
+          <div class="dialog-head">
+            <div>
+              <span class="badge-burgundy" id="booking-dialog-tag">RESERVA DIRECTA</span>
+              <h2 id="booking-dialog-title">Reserva tu lugar</h2>
+            </div>
+            <button type="button" class="dialog-close" id="close-booking-dialog" aria-label="Cerrar modal">✕</button>
+          </div>
+          <div class="booking-summary" id="booking-summary"></div>
+          <form id="booking-form" class="dialog-form" novalidate>
+            <div class="field">
+              <label for="booking-name">Tu nombre completo</label>
+              <input type="text" id="booking-name" placeholder="Ej. Camila Rodríguez" required>
+            </div>
+            <div class="field" id="booking-choice-wrap">
+              <label for="booking-choice">Opción seleccionada</label>
+              <select id="booking-choice"></select>
+            </div>
+            <div class="field">
+              <label for="booking-notes">Nota o consulta adicional (opcional)</label>
+              <textarea id="booking-notes" rows="2" placeholder="Ej. Es mi primera vez en Pilates Mat, quiero confirmar cupo."></textarea>
+            </div>
+            <div class="dialog-actions">
+              <button type="submit" class="btn btn-primary btn-block">Confirmar por WhatsApp (+507 6017-5964)</button>
+              <div class="dialog-secondary-actions">
+                <button type="button" class="btn btn-burgundy" id="booking-save-agenda-btn">+ Guardar en Mi Agenda</button>
+                <button type="button" class="btn btn-outline" id="booking-copy-msg-btn">Copiar mensaje para DM</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+      document.body.appendChild(booking);
+    }
+
+    if (!$('#agenda-dialog')) {
+      const agenda = document.createElement('dialog');
+      agenda.id = 'agenda-dialog';
+      agenda.className = 'elevate-dialog';
+      agenda.setAttribute('aria-labelledby', 'agenda-dialog-title');
+      agenda.innerHTML = `
+        <div class="dialog-shell">
+          <div class="dialog-head">
+            <div>
+              <span class="badge-burgundy">SWEAT ROOM PLANNER</span>
+              <h2 id="agenda-dialog-title">Mi Agenda Semanal</h2>
+            </div>
+            <button type="button" class="dialog-close" id="close-agenda-dialog" aria-label="Cerrar agenda">✕</button>
+          </div>
+          <p class="agenda-intro">
+            Organiza tus sesiones semanales en el <strong>Elevate Sweat Room</strong>, descárgalas en tu calendario (<code>.ics</code>) o envía todas tus reservas juntas por WhatsApp.
+          </p>
+          <div class="agenda-items" id="agenda-items"></div>
+          <div class="agenda-footer" id="agenda-footer">
+            <button type="button" class="btn btn-primary btn-block" id="agenda-whatsapp-btn">Reservar toda mi agenda por WhatsApp</button>
+            <div class="dialog-secondary-actions">
+              <button type="button" class="btn btn-outline" id="agenda-export-ics-btn">Descargar calendario (.ics)</button>
+              <button type="button" class="btn btn-ghost" id="agenda-clear-btn">Vaciar agenda</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(agenda);
+    }
+  }
+
+  /* ----------------------------------------------------------------------
      Inicialización
      ---------------------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
+    ensureSharedOverlay();
     updateAgendaBadge();
     renderSpaces();
     renderDisciplines();

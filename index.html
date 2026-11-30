@@ -27,12 +27,9 @@
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-  <!-- =====================================================================
-       HEADER / NAVEGACIÓN PRINCIPAL
-       ===================================================================== -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-link" aria-label="Elevate Lab inicio">
+      <a href="index.html" class="brand-link" aria-current="page" aria-label="Elevate Lab inicio">
         <span class="brand-badge" aria-hidden="true">
           <svg viewBox="0 0 100 120" fill="currentColor">
             <polygon points="18,36 82,10 82,31 42,47" />
@@ -47,14 +44,12 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#espacios" class="nav-link">Espacios</a>
-        <a href="#disciplinas" class="nav-link">Disciplinas</a>
-        <a href="#horario" class="nav-link">Horario</a>
-        <a href="#planes" class="nav-link">Planes</a>
-        <a href="#coaches" class="nav-link">Coaches</a>
-        <a href="#lab-tools" class="nav-link">Lab Tools</a>
-        <a href="#comunidad" class="nav-link">Comunidad</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+        <a href="espacios.html" class="nav-link">Espacios</a>
+        <a href="horario.html" class="nav-link">Horario</a>
+        <a href="planes.html" class="nav-link">Planes</a>
+        <a href="lab.html" class="nav-link">Lab Tools</a>
+        <a href="comunidad.html" class="nav-link">Comunidad</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
       </nav>
 
       <div class="header-actions">
@@ -98,18 +93,15 @@
       </div>
     </div>
 
-    <!-- Drawer Móvil -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Navegación móvil">
-        <a href="#espacios" class="mobile-nav-link">Espacios</a>
-        <a href="#disciplinas" class="mobile-nav-link">Disciplinas</a>
-        <a href="#horario" class="mobile-nav-link">Horario Sweat Room</a>
-        <a href="#planes" class="mobile-nav-link">Planes &amp; Precios</a>
-        <a href="#coaches" class="mobile-nav-link">Coaches</a>
-        <a href="#lab-tools" class="mobile-nav-link">Elevate Lab Tools</a>
-        <a href="#comunidad" class="mobile-nav-link">Bloom &amp; Balance</a>
-        <a href="#faq" class="mobile-nav-link">Políticas &amp; Q&amp;A</a>
-        <a href="#contacto" class="mobile-nav-link">Ubicación &amp; Contacto</a>
+        <a href="index.html" class="mobile-nav-link">Inicio</a>
+        <a href="espacios.html" class="mobile-nav-link">Espacios &amp; Disciplinas</a>
+        <a href="horario.html" class="mobile-nav-link">Horario Sweat Room</a>
+        <a href="planes.html" class="mobile-nav-link">Planes &amp; Precios</a>
+        <a href="lab.html" class="mobile-nav-link">Elevate Lab Tools</a>
+        <a href="comunidad.html" class="mobile-nav-link">Comunidad &amp; Eventos</a>
+        <a href="contacto.html" class="mobile-nav-link">Contacto &amp; Q&amp;A</a>
       </nav>
       <div class="mobile-drawer-footer">
         <button type="button" class="btn btn-primary btn-block" data-open-booking="general">
@@ -128,17 +120,10 @@
   </header>
 
   <main id="main-content">
-    <!-- ===================================================================
-         1. HERO SECTION
-         =================================================================== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-heading">
+    <!-- Hero limpio -->
+    <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-media" aria-hidden="true">
-        <img
-          src="assets/images/hero-gym.jpg"
-          alt=""
-          class="hero-bg-img"
-          fetchpriority="high"
-        >
+        <img src="assets/images/hero-gym.jpg" alt="" class="hero-bg-img" fetchpriority="high">
         <div class="hero-vignette"></div>
         <div class="hero-led-line"></div>
         <svg class="hero-watermark" viewBox="0 0 100 120" fill="currentColor">
@@ -151,8 +136,7 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-kicker">
-            <span class="kicker-tag">VÍA SONADORA · PENONOMÉ, COCLÉ</span>
-            <span class="kicker-sep" aria-hidden="true">/</span>
+            <span class="kicker-tag">VÍA SONADORA · PENONOMÉ</span>
             <span class="kicker-hash">#ELEVATEYOURSELF</span>
           </div>
 
@@ -163,33 +147,15 @@
 
           <p class="hero-tagline">Entrena. Recupérate. Eleva.</p>
           <p class="hero-lead">
-            Más que un entrenamiento, una transformación. Unimos un <strong>Functional Gym</strong> de alto
-            rendimiento y nuestro estudio boutique <strong>Elevate Sweat Room</strong> con clases de Pilates Mat,
-            Sculpt, Yoga Flow, Box &amp; Burn e Hipopresivos.
+            Functional Gym de fuerza abierta y estudio boutique <strong>Elevate Sweat Room</strong> en Penonomé.
           </p>
 
           <div class="hero-ctas">
             <button type="button" class="btn btn-primary btn-lg" data-open-booking="general">
               Reservar clase o pase
             </button>
-            <a href="#planes" class="btn btn-outline btn-lg">Ver planes y precios</a>
-            <a href="#horario" class="btn btn-ghost btn-lg">Horario Sweat Room</a>
+            <a href="planes.html" class="btn btn-outline btn-lg">Ver planes y precios</a>
           </div>
-
-          <ul class="hero-facts" aria-label="Datos rápidos del studio">
-            <li>
-              <span class="fact-label">Lunes – Viernes</span>
-              <strong class="fact-value">5:00 a.m. – 8:00 p.m.</strong>
-            </li>
-            <li>
-              <span class="fact-label">Sábados</span>
-              <strong class="fact-value">6:00 a.m. – 12:00 p.m.</strong>
-            </li>
-            <li>
-              <span class="fact-label">Sweat Room</span>
-              <strong class="fact-value">Mat y accesorios incluidos</strong>
-            </li>
-          </ul>
         </div>
 
         <aside class="hero-live-card" aria-label="Estado en vivo y próxima sesión">
@@ -211,15 +177,13 @@
             <button type="button" class="btn btn-burgundy btn-block" id="book-next-class-btn">
               Reservar esta sesión
             </button>
-            <a href="#horario" class="live-link">Ver las 11 clases de la semana →</a>
+            <a href="horario.html" class="live-link">Ver horario completo →</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ===================================================================
-         2. MARQUEE DE DISCIPLINAS
-         =================================================================== -->
+    <!-- Marquee sutil -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
         <span>FUNCTIONAL GYM</span>
@@ -253,569 +217,68 @@
       </div>
     </div>
 
-    <!-- ===================================================================
-         3. NUESTROS ESPACIOS
-         =================================================================== -->
-    <section class="section" id="espacios" aria-labelledby="espacios-heading">
+    <!-- Accesos por página (cero ruido visual) -->
+    <section class="section" aria-labelledby="explore-heading">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">DOS EXPERIENCIAS BAJO UN MISMO TECHO</p>
-          <h2 class="section-title" id="espacios-heading">
-            <span class="title-outline">NUESTROS</span>
-            <span class="title-solid">ESPACIOS</span>
-          </h2>
-          <p class="section-desc">
-            Diseñado en Penonomé con iluminación arquitectónica y equipamiento seleccionado para combinar entrenamiento
-            funcional libre y clases grupales guiadas.
-          </p>
-        </header>
-
-        <div class="spaces-grid" id="spaces-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         4. DISCIPLINAS
-         =================================================================== -->
-    <section class="section section-alt" id="disciplinas" aria-labelledby="disciplinas-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">FITNESS · MAT PILATES · YOGA · SCULPT · BOXEO · HIPOPRESIVOS</p>
-          <h2 class="section-title" id="disciplinas-heading">
-            <span class="title-outline">DISCIPLINAS &amp;</span>
-            <span class="title-solid">MÉTODO</span>
-          </h2>
-          <p class="section-desc">
-            Seis disciplinas complementarias para trabajar fuerza, tono muscular, capacidad cardiovascular, postura y
-            recuperación consciente.
-          </p>
-        </header>
-
-        <div class="disciplines-grid" id="disciplines-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         5. HORARIO SEMANAL — ELEVATE SWEAT ROOM
-         =================================================================== -->
-    <section class="section" id="horario" aria-labelledby="horario-heading">
-      <div class="container">
-        <header class="section-header section-header-center reveal">
-          <span class="schedule-logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 100 120" fill="currentColor">
-              <polygon points="18,36 82,10 82,31 42,47" />
-              <polygon points="18,67 82,41 82,62 42,78" />
-              <polygon points="18,98 82,72 82,93 42,109" />
-            </svg>
-          </span>
-          <p class="section-eyebrow">¡YA PUEDES ORGANIZAR TU SEMANA CON NOSOTROS!</p>
-          <h2 class="section-title" id="horario-heading">
-            <span class="title-outline">ELEVATE</span>
-            <span class="title-solid">SWEAT ROOM</span>
-          </h2>
-          <p class="section-desc">
-            Haz clic en cualquier sesión del tablero para reservar tu cupo por WhatsApp o añadirla a tu agenda
-            semanal con exportación a calendario (<code>.ics</code>).
-          </p>
-        </header>
-
-        <!-- Barra de filtros interactivos -->
-        <div class="schedule-controls reveal" role="region" aria-label="Filtros de horario">
-          <div class="filter-group">
-            <span class="filter-label">Disciplina:</span>
-            <div class="filter-pills" id="schedule-discipline-filters"></div>
-          </div>
-
-          <div class="filter-row-secondary">
-            <div class="filter-group">
-              <label for="schedule-coach-select" class="filter-label">Coach:</label>
-              <select id="schedule-coach-select" class="select-input">
-                <option value="all">Todos los coaches</option>
-                <option value="andrea">Andrea (Sculpt)</option>
-                <option value="ximena">Ximena (Pilates Mat / Yoga)</option>
-                <option value="virginia">Virginia (Hipopresivos)</option>
-                <option value="julio">Julio (Box &amp; Burn)</option>
-              </select>
-            </div>
-
-            <div class="filter-group">
-              <span class="filter-label">Jornada:</span>
-              <div class="segmented" role="group" aria-label="Filtrar por jornada">
-                <button type="button" class="seg-btn is-active" data-period="all">Todas</button>
-                <button type="button" class="seg-btn" data-period="AM">A.M.</button>
-                <button type="button" class="seg-btn" data-period="PM">P.M.</button>
-              </div>
-            </div>
-
-            <div class="filter-status-actions">
-              <span class="filter-counter" id="schedule-count">11 sesiones</span>
-              <button type="button" class="btn btn-ghost btn-xs" id="reset-schedule-filters" hidden>
-                Limpiar filtros
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tablero Desktop fiel al gráfico oficial -->
-        <div class="schedule-board-wrap reveal" id="schedule-desktop-wrap">
-          <div class="schedule-board" id="schedule-matrix" role="region" aria-label="Horario semanal Sweat Room"></div>
-        </div>
-
-        <!-- Vista Móvil por Días -->
-        <div class="schedule-mobile-wrap" id="schedule-mobile">
-          <div class="mobile-day-tabs" id="mobile-day-tabs" role="tablist" aria-label="Días de la semana"></div>
-          <div class="mobile-day-list" id="mobile-day-list"></div>
-        </div>
-
-        <p class="schedule-footnote">
-          <strong>Nota:</strong> Todas las sesiones del Sweat Room incluyen mat y accesorios. Para acceso libre al
-          <em>Functional Gym</em> puedes entrenar L–V de 5:00 a.m. a 8:00 p.m. y Sábados de 6:00 a.m. a 12:00 p.m.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         6. PLANES, RECOMENDADOR INTERACTIVO & PRECIOS
-         =================================================================== -->
-    <section class="section section-alt" id="planes" aria-labelledby="planes-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">CONOCE NUESTRAS TARIFAS Y DESCUBRE EL PLAN IDEAL PARA TI</p>
-          <h2 class="section-title" id="planes-heading">
-            <span class="title-outline">PLANES &amp;</span>
-            <span class="title-solid">PRECIOS</span>
-          </h2>
-          <p class="section-desc">
-            Tarifas transparentes sin letras pequeñas. Elige entre acceso libre al Functional Gym, paquetes de clases
-            en el Sweat Room o membresías All Access.
-          </p>
-        </header>
-
-        <!-- Recomendador interactivo de plan -->
-        <div class="recommender-card reveal" id="plan-recommender">
-          <div class="recommender-left">
-            <div class="recommender-header">
-              <span class="badge-burgundy">ASISTENTE INTERACTIVO</span>
-              <h3>¿Cuál es tu plan ideal en Elevate Lab®?</h3>
-            </div>
-
-            <div class="rec-questions">
-              <div class="rec-q">
-                <span class="rec-q-label">1. ¿Qué espacio prefieres?</span>
-                <div class="rec-options" data-rec-group="mode">
-                  <button type="button" class="rec-chip" data-value="gym">Solo Functional Gym</button>
-                  <button type="button" class="rec-chip" data-value="sweat">Solo Clases (Sweat Room)</button>
-                  <button type="button" class="rec-chip is-selected" data-value="both">Ambos (Fuerza + Clases)</button>
-                </div>
-              </div>
-
-              <div class="rec-q">
-                <span class="rec-q-label">2. Frecuencia semanal deseada</span>
-                <div class="rec-options" data-rec-group="freq">
-                  <button type="button" class="rec-chip" data-value="trial">Probar / Ocasional</button>
-                  <button type="button" class="rec-chip" data-value="1x">1 vez / sem</button>
-                  <button type="button" class="rec-chip is-selected" data-value="2x">2 veces / sem</button>
-                  <button type="button" class="rec-chip" data-value="3x">3+ veces / sem</button>
-                </div>
-              </div>
-
-              <div class="rec-q">
-                <span class="rec-q-label">3. Compromiso de tiempo</span>
-                <div class="rec-options" data-rec-group="horizon">
-                  <button type="button" class="rec-chip" data-value="short">1 día – 1 semana</button>
-                  <button type="button" class="rec-chip is-selected" data-value="month">1 mes (30 días)</button>
-                  <button type="button" class="rec-chip" data-value="quarter">3 meses</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="recommender-right" id="recommender-result" aria-live="polite"></div>
-        </div>
-
-        <!-- Tabs de categoría -->
-        <div class="plan-tabs" id="plan-filter-tabs" role="tablist" aria-label="Filtrar categorías de planes">
-          <button type="button" class="plan-tab is-active" role="tab" aria-selected="true" data-plan-filter="all">
-            Todos los planes
-          </button>
-          <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-filter="functional-gym">
-            Functional Gym
-          </button>
-          <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-filter="sweat-room">
-            Elevate Sweat Room
-          </button>
-          <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-filter="all-access">
-            Elevate All Access
-          </button>
-        </div>
-
-        <!-- Tarjetas de precios con título vertical rotado -->
-        <div class="plans-stack" id="plans-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         7. COACHES
-         =================================================================== -->
-    <section class="section" id="coaches" aria-labelledby="coaches-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">GUÍA PROFESIONAL EN CADA SESIÓN</p>
-          <h2 class="section-title" id="coaches-heading">
-            <span class="title-outline">NUESTROS</span>
-            <span class="title-solid">COACHES</span>
-          </h2>
-          <p class="section-desc">
-            Un equipo cercano que cuida tu postura, progresión y energía en cada clase del Sweat Room.
-          </p>
-        </header>
-
-        <div class="coaches-grid" id="coaches-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         8. ELEVATE LAB TOOLS (CALCULADORAS DE BIENESTAR)
-         =================================================================== -->
-    <section class="section section-alt" id="lab-tools" aria-labelledby="lab-tools-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">HERRAMIENTAS DEL LAB · ENTRENA CON PRECISIÓN</p>
-          <h2 class="section-title" id="lab-tools-heading">
-            <span class="title-outline">ELEVATE</span>
-            <span class="title-solid">LAB TOOLS</span>
-          </h2>
-          <p class="section-desc">
-            Estima tus zonas de frecuencia cardíaca para cada clase y calcula una referencia diaria de hidratación,
-            calorías y proteína.
-          </p>
-        </header>
-
-        <div class="lab-widget reveal">
-          <div class="lab-tabs" role="tablist" aria-label="Herramientas de entrenamiento">
-            <button
-              type="button"
-              class="lab-tab is-active"
-              role="tab"
-              id="tab-hr"
-              aria-selected="true"
-              aria-controls="panel-hr"
-            >
-              Zonas de Frecuencia Cardíaca
-            </button>
-            <button
-              type="button"
-              class="lab-tab"
-              role="tab"
-              id="tab-hydration"
-              aria-selected="false"
-              aria-controls="panel-hydration"
-            >
-              Hidratación &amp; Nutrición Diaria
-            </button>
-          </div>
-
-          <!-- Panel 1: Zonas FC -->
-          <div class="lab-panel" id="panel-hr" role="tabpanel" aria-labelledby="tab-hr">
-            <form class="lab-form" id="hr-form" novalidate>
-              <div class="form-row">
-                <div class="field">
-                  <label for="hr-age">Edad (años)</label>
-                  <input type="number" id="hr-age" min="14" max="85" value="28" required>
-                </div>
-                <div class="field">
-                  <label for="hr-rest">FC en reposo (opcional, lpm)</label>
-                  <input type="number" id="hr-rest" min="38" max="110" placeholder="Ej. 62">
-                </div>
-              </div>
-              <p class="lab-hint">
-                Usa la fórmula de Tanaka (<code>208 − 0.7 × edad</code>) o método Karvonen si ingresas tu pulso en
-                reposo.
-              </p>
-              <button type="submit" class="btn btn-burgundy">Calcular zonas</button>
-            </form>
-
-            <div class="lab-results" id="hr-results" aria-live="polite"></div>
-          </div>
-
-          <!-- Panel 2: Hidratación y Nutrición -->
-          <div class="lab-panel" id="panel-hydration" role="tabpanel" aria-labelledby="tab-hydration" hidden>
-            <form class="lab-form" id="hydration-form" novalidate>
-              <div class="form-row">
-                <div class="field">
-                  <label for="nutri-sex">Perfil fisiológico</label>
-                  <select id="nutri-sex">
-                    <option value="female">Mujer</option>
-                    <option value="male">Hombre</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="nutri-age">Edad (años)</label>
-                  <input type="number" id="nutri-age" min="15" max="85" value="29" required>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="nutri-weight">Peso</label>
-                  <div class="input-with-unit">
-                    <input type="number" id="nutri-weight" min="35" max="250" step="0.5" value="65" required>
-                    <select id="nutri-weight-unit" aria-label="Unidad de peso">
-                      <option value="kg">kg</option>
-                      <option value="lb">lb</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="nutri-height">Estatura (cm)</label>
-                  <input type="number" id="nutri-height" min="130" max="220" value="166" required>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="nutri-activity">Frecuencia semanal</label>
-                  <select id="nutri-activity">
-                    <option value="1.375">Ligero (1–2 entrenos / sem)</option>
-                    <option value="1.55" selected>Moderado (3–4 entrenos / sem)</option>
-                    <option value="1.725">Intenso (5+ entrenos / sem)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="nutri-goal">Objetivo</label>
-                  <select id="nutri-goal">
-                    <option value="cut">Definición / Recomposición</option>
-                    <option value="maintain" selected>Energía &amp; Mantenimiento</option>
-                    <option value="gain">Fuerza &amp; Masa Muscular</option>
-                  </select>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-burgundy">Calcular referencia</button>
-            </form>
-
-            <div class="lab-results" id="hydration-results" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         9. COMUNIDAD & EVENTOS (ESTÉTICA BLOOM & BALANCE)
-         =================================================================== -->
-    <section class="section" id="comunidad" aria-labelledby="comunidad-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">WELLNESS DIARIES · POP-UPS &amp; EXPERIENCIAS</p>
-          <h2 class="section-title" id="comunidad-heading">
-            <span class="title-outline">COMUNIDAD &amp;</span>
-            <span class="title-solid">EVENTOS</span>
-          </h2>
-        </header>
-
-        <!-- Tarjeta editorial Bloom & Balance en crema cálida + vinotinto -->
-        <article class="bloom-card reveal" id="bloom-event-card">
-          <div class="bloom-media">
-            <img
-              src="assets/images/bloom-event.jpg"
-              alt="Pilates mat, flores blancas y burdeos, mimosa y café de especialidad en la mañana Bloom and Balance"
-              loading="lazy"
-            >
-            <span class="bloom-tape" aria-hidden="true">@SOMOSFLORDEBARRIO × @ELEVATELAB.PA</span>
-          </div>
-
-          <div class="bloom-body">
-            <span class="bloom-pill">EVENTO ESPECIAL · DÍA DE LAS MADRES</span>
-            <h3 class="bloom-title">Bloom &amp; Balance</h3>
-            <p class="bloom-lead">
-              Una mañana para florecer, conectar y regalarte un momento para ti. Combinamos movimiento, flores y
-              mimosas en el Elevate Sweat Room.
-            </p>
-
-            <dl class="bloom-meta">
-              <div>
-                <dt>Fecha</dt>
-                <dd>5 de diciembre 2026</dd>
-              </div>
-              <div>
-                <dt>Horario</dt>
-                <dd>9:00 a.m. – 11:00 a.m.</dd>
-              </div>
-              <div>
-                <dt>Lugar</dt>
-                <dd>Elevate Sweat Room</dd>
-              </div>
-              <div>
-                <dt>Inversión</dt>
-                <dd><strong>$30</strong></dd>
-              </div>
-            </dl>
-
-            <ul class="bloom-highlights">
-              <li>Clase de <strong>Pilates Mat</strong> por Ximena Fabiani (<code>@cocleyoga</code>)</li>
-              <li><strong>Bloom Experience</strong> floral por Flor de Barrio (<code>@somosflordebarrio</code>)</li>
-              <li>Mimosas y espacio de comunidad · Cupos limitados</li>
-            </ul>
-
-            <div class="bloom-actions">
-              <button type="button" class="btn btn-burgundy btn-lg" id="book-bloom-btn">
-                Reservar cupo Bloom &amp; Balance ($30)
-              </button>
-              <a
-                href="https://wa.me/50762421112?text=Hola%20%E2%9C%A8%20Me%20gustar%C3%ADa%20reservar%20un%20cupo%20para%20Bloom%20%26%20Balance%20(5%20de%20diciembre%2C%20%2430)."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-cream-outline"
-              >
-                Info alterna: +507 6242-1112
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tira Wellness Diaries & Aliados -->
-        <div class="partners-panel reveal">
-          <div class="partners-intro">
-            <span class="kicker-tag">EXTRA! EXTRA! WELLNESS DIARIES</span>
-            <h3>Pop-Ups &amp; Aliados de Comunidad</h3>
-            <p>
-              Experiencias que conectan entrenamiento con café de especialidad, arte floral y marcas de bienestar en
-              Penonomé y Panamá.
-            </p>
-          </div>
-          <div class="partners-grid" id="partners-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         10. POLÍTICAS & Q&A
-         =================================================================== -->
-    <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
-      <div class="container container-narrow">
-        <header class="section-header section-header-center reveal">
-          <p class="section-eyebrow">TODO LO QUE NECESITAS SABER ANTES DE TU PRIMERA SESIÓN</p>
-          <h2 class="section-title" id="faq-heading">
-            <span class="title-outline">POLÍTICAS</span>
-            <span class="title-solid">&amp; Q&amp;A</span>
-          </h2>
-        </header>
-
-        <div class="faq-list reveal" id="faq-list"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         11. UBICACIÓN & CONTACTO
-         =================================================================== -->
-    <section class="section" id="contacto" aria-labelledby="contacto-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">PENONOMÉ, COCLÉ · PANAMÁ</p>
-          <h2 class="section-title" id="contacto-heading">
-            <span class="title-outline">VISITA</span>
+        <header class="section-header">
+          <h2 class="section-title" id="explore-heading">
+            <span class="title-outline">EXPLORA</span>
             <span class="title-solid">EL STUDIO</span>
           </h2>
         </header>
 
-        <div class="contact-grid">
-          <div class="contact-info-card reveal">
-            <div class="contact-block">
-              <span class="contact-label">UBICACIÓN</span>
-              <h3>Vía Sonadora, Penonomé, Coclé, Panamá</h3>
-              <p>Fácil acceso para tus entrenamientos desde las 5:00 a.m. entre semana y sábados por la mañana.</p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&amp;query=Via+Sonadora+Penonome+Cocle+Panama"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline btn-sm"
-              >
-                Abrir en Google Maps ↗
-              </a>
-            </div>
-
-            <div class="contact-block">
-              <span class="contact-label">HORARIO FUNCTIONAL GYM</span>
-              <ul class="hours-list">
-                <li><span>Lunes – Viernes</span><strong>5:00 a.m. – 8:00 p.m.</strong></li>
-                <li><span>Sábado</span><strong>6:00 a.m. – 12:00 p.m.</strong></li>
-                <li><span>Domingo</span><strong>Cerrado</strong></li>
-              </ul>
-            </div>
-
-            <div class="contact-block">
-              <span class="contact-label">RESERVAS Y DUDAS DIRECTAS</span>
-              <div class="phone-row">
-                <a href="https://wa.me/50760175964" target="_blank" rel="noopener noreferrer" class="phone-link">
-                  +507 6017-5964
-                </a>
-                <button type="button" class="btn btn-ghost btn-xs" id="copy-phone-btn">
-                  Copiar número
-                </button>
-              </div>
-              <div class="social-row">
-                <a
-                  href="https://www.instagram.com/elevatelab.pa/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-burgundy btn-sm"
-                >
-                  Instagram @elevatelab.pa
-                </a>
-                <a
-                  href="https://wa.me/50760175964"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
-                  Escribir por WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Formulario de consulta directa -->
-          <div class="contact-form-card reveal">
-            <h3>Envía tu consulta directa al Studio</h3>
-            <p class="contact-form-sub">
-              Preparamos tu mensaje al instante para que lo envíes por WhatsApp al equipo de Elevate Lab®.
+        <div class="hub-grid">
+          <a href="espacios.html" class="hub-card">
+            <span class="hub-card-kicker">01 · TRAINING</span>
+            <h3 class="hub-card-title">Espacios &amp; Disciplinas</h3>
+            <p class="hub-card-desc">
+              Conoce el Functional Gym, el Sweat Room, nuestras 6 disciplinas y el equipo de coaches.
             </p>
-            <form id="quick-contact-form" class="quick-form" novalidate>
-              <div class="field">
-                <label for="qc-name">Tu nombre</label>
-                <input type="text" id="qc-name" placeholder="Ej. Sofía Morales" required>
-              </div>
-              <div class="field">
-                <label for="qc-topic">Motivo de consulta</label>
-                <select id="qc-topic">
-                  <option value="Reservar clase en Sweat Room">Reservar clase en Sweat Room</option>
-                  <option value="Inscribirme en Functional Gym">Inscribirme en Functional Gym</option>
-                  <option value="Plan Elevate All Access (Pro / Plus)">Plan Elevate All Access (Pro / Plus)</option>
-                  <option value="Evento Bloom &amp; Balance ($30)">Evento Bloom &amp; Balance ($30)</option>
-                  <option value="Duda general / Visita al studio">Duda general / Visita al studio</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="qc-msg">Mensaje o preferencia de horario</label>
-                <textarea
-                  id="qc-msg"
-                  rows="3"
-                  placeholder="Cuéntanos qué horario te funciona o si es tu primera visita..."
-                ></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-block">
-                Enviar consulta por WhatsApp →
-              </button>
-            </form>
-          </div>
+            <span class="hub-card-link">Explorar espacios →</span>
+          </a>
+
+          <a href="horario.html" class="hub-card">
+            <span class="hub-card-kicker">02 · SWEAT ROOM</span>
+            <h3 class="hub-card-title">Horario Semanal</h3>
+            <p class="hub-card-desc">
+              Filtra clases de lunes a sábado, arma tu agenda semanal y expórtala a tu calendario.
+            </p>
+            <span class="hub-card-link">Ver horario →</span>
+          </a>
+
+          <a href="planes.html" class="hub-card">
+            <span class="hub-card-kicker">03 · MEMBRESÍAS</span>
+            <h3 class="hub-card-title">Planes &amp; Precios</h3>
+            <p class="hub-card-desc">
+              Tarifas desde $5 (Daily Pass) hasta planes Sweat Room y Elevate All Access con asistente.
+            </p>
+            <span class="hub-card-link">Ver tarifas →</span>
+          </a>
+        </div>
+
+        <div class="hub-secondary-grid">
+          <a href="comunidad.html" class="hub-card hub-card-highlight">
+            <span class="hub-card-kicker">EVENTO · 05 DIC 2026</span>
+            <h3 class="hub-card-title">Bloom &amp; Balance</h3>
+            <p class="hub-card-desc">
+              Mañana de Pilates Mat, flores con Flor de Barrio y mimosas en el Elevate Sweat Room ($30).
+            </p>
+            <span class="hub-card-link">Ver comunidad y eventos →</span>
+          </a>
+
+          <a href="lab.html" class="hub-card">
+            <span class="hub-card-kicker">HERRAMIENTAS DEL LAB</span>
+            <h3 class="hub-card-title">Calculadoras de Entreno</h3>
+            <p class="hub-card-desc">
+              Calcula tus zonas de frecuencia cardíaca, hidratación diaria y referencia nutricional.
+            </p>
+            <span class="hub-card-link">Abrir Lab Tools →</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       FOOTER
-       ===================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -832,18 +295,16 @@
             <span>#Elevateyourself · Entrena. Recupérate. Eleva.</span>
           </div>
         </div>
-        <p class="footer-note">
-          Vía Sonadora, Penonomé, Coclé, Panamá · Functional Gym &amp; Elevate Sweat Room.
-        </p>
+        <p class="footer-note">Vía Sonadora, Penonomé, Coclé, Panamá.</p>
       </div>
 
       <nav class="footer-links" aria-label="Enlaces del pie de página">
-        <a href="#espacios">Espacios</a>
-        <a href="#horario">Horario</a>
-        <a href="#planes">Planes &amp; Precios</a>
-        <a href="#lab-tools">Lab Tools</a>
-        <a href="#comunidad">Eventos</a>
-        <a href="#faq">Q&amp;A</a>
+        <a href="espacios.html">Espacios</a>
+        <a href="horario.html">Horario</a>
+        <a href="planes.html">Planes</a>
+        <a href="lab.html">Lab Tools</a>
+        <a href="comunidad.html">Comunidad</a>
+        <a href="contacto.html">Contacto</a>
       </nav>
 
       <div class="footer-contact">
@@ -853,114 +314,5 @@
       </div>
     </div>
   </footer>
-
-  <!-- Botón flotante WhatsApp -->
-  <a
-    href="https://wa.me/50760175964?text=Hola%20Elevate%20Lab%C2%AE%2C%20quisiera%20informaci%C3%B3n%20sobre%20horarios%20y%20planes."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="whatsapp-fab"
-    aria-label="Contactar a Elevate Lab por WhatsApp"
-    title="WhatsApp +507 6017-5964"
-  >
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.39 1.3-1.93 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" />
-    </svg>
-  </a>
-
-  <!-- Toast accesible -->
-  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- ===================================================================
-       MODAL NATIVO DE RESERVA
-       ===================================================================== -->
-  <dialog id="booking-dialog" class="elevate-dialog" aria-labelledby="booking-dialog-title">
-    <div class="dialog-shell">
-      <div class="dialog-head">
-        <div>
-          <span class="badge-burgundy" id="booking-dialog-tag">RESERVA DIRECTA</span>
-          <h2 id="booking-dialog-title">Reserva tu lugar</h2>
-        </div>
-        <button type="button" class="dialog-close" id="close-booking-dialog" aria-label="Cerrar modal">
-          ✕
-        </button>
-      </div>
-
-      <div class="booking-summary" id="booking-summary"></div>
-
-      <form id="booking-form" class="dialog-form" novalidate>
-        <div class="field">
-          <label for="booking-name">Tu nombre completo</label>
-          <input type="text" id="booking-name" placeholder="Ej. Camila Rodríguez" required>
-        </div>
-
-        <div class="field" id="booking-choice-wrap">
-          <label for="booking-choice">Opción seleccionada</label>
-          <select id="booking-choice"></select>
-        </div>
-
-        <div class="field">
-          <label for="booking-notes">Nota o consulta adicional (opcional)</label>
-          <textarea
-            id="booking-notes"
-            rows="2"
-            placeholder="Ej. Es mi primera vez en Pilates Mat, quiero confirmar cupo."
-          ></textarea>
-        </div>
-
-        <div class="dialog-actions">
-          <button type="submit" class="btn btn-primary btn-block">
-            Confirmar por WhatsApp (+507 6017-5964)
-          </button>
-          <div class="dialog-secondary-actions">
-            <button type="button" class="btn btn-burgundy" id="booking-save-agenda-btn">
-              + Guardar en Mi Agenda
-            </button>
-            <button type="button" class="btn btn-outline" id="booking-copy-msg-btn">
-              Copiar mensaje para DM
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </dialog>
-
-  <!-- ===================================================================
-       MODAL NATIVO DE MI AGENDA SEMANAL
-       ===================================================================== -->
-  <dialog id="agenda-dialog" class="elevate-dialog" aria-labelledby="agenda-dialog-title">
-    <div class="dialog-shell">
-      <div class="dialog-head">
-        <div>
-          <span class="badge-burgundy">SWEAT ROOM PLANNER</span>
-          <h2 id="agenda-dialog-title">Mi Agenda Semanal</h2>
-        </div>
-        <button type="button" class="dialog-close" id="close-agenda-dialog" aria-label="Cerrar agenda">
-          ✕
-        </button>
-      </div>
-
-      <p class="agenda-intro">
-        Organiza tus sesiones semanales en el <strong>Elevate Sweat Room</strong>, descárgalas en tu calendario
-        (<code>.ics</code>) o envía todas tus reservas juntas por WhatsApp.
-      </p>
-
-      <div class="agenda-items" id="agenda-items"></div>
-
-      <div class="agenda-footer" id="agenda-footer">
-        <button type="button" class="btn btn-primary btn-block" id="agenda-whatsapp-btn">
-          Reservar toda mi agenda por WhatsApp
-        </button>
-        <div class="dialog-secondary-actions">
-          <button type="button" class="btn btn-outline" id="agenda-export-ics-btn">
-            Descargar calendario (.ics)
-          </button>
-          <button type="button" class="btn btn-ghost" id="agenda-clear-btn">
-            Vaciar agenda
-          </button>
-        </div>
-      </div>
-    </div>
-  </dialog>
 </body>
 </html>

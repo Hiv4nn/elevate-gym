@@ -152,8 +152,22 @@
   }
 
   .section {
-    padding-block: clamp(3.75rem, 7vw, 6rem);
+    padding-block: clamp(3rem, 5.5vw, 4.75rem);
     position: relative;
+  }
+
+  .page-hero {
+    padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 3.25rem));
+    padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    background: radial-gradient(circle at 80% 15%, rgba(91, 14, 29, 0.24), transparent 55%);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .page-lead {
+    margin-top: 0.85rem;
+    max-width: 58ch;
+    color: var(--text-secondary);
+    font-size: 1.02rem;
   }
 
   .section-alt {
@@ -162,8 +176,8 @@
   }
 
   .section-header {
-    margin-bottom: clamp(2rem, 4vw, 3rem);
-    max-width: 720px;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    max-width: 680px;
   }
 
   .section-header-center {
@@ -848,6 +862,78 @@
     }
   }
 
+  /* Home Hub Cards (Inicio limpio) */
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.35rem;
+  }
+
+  .hub-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+  }
+
+  .hub-card:hover {
+    border-color: var(--burgundy-bright);
+    background: var(--bg-surface-2);
+    transform: translateY(-3px);
+  }
+
+  .hub-card-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d68595;
+  }
+
+  .hub-card-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .hub-card-desc {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .hub-card-link {
+    margin-top: 0.4rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .hub-card:hover .hub-card-link {
+    color: #e2a5b1;
+  }
+
+  .hub-secondary-grid {
+    margin-top: 1.35rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 1.35rem;
+  }
+
+  .hub-card-highlight {
+    background: linear-gradient(135deg, rgba(91, 14, 29, 0.28) 0%, var(--bg-surface) 75%);
+    border-color: rgba(122, 22, 43, 0.45);
+  }
+
   /* Espacios */
   .spaces-grid {
     display: grid;
@@ -1038,6 +1124,17 @@
     border-top: 1px solid var(--border-subtle);
     font-size: 0.82rem;
     color: var(--text-muted);
+  }
+
+  .schedule-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .schedule-logo-row .schedule-logo-mark {
+    margin: 0;
   }
 
   /* Horario Semanal */
@@ -1388,7 +1485,7 @@
     padding: clamp(1.25rem, 3vw, 2rem);
     display: grid;
     gap: 1.5rem;
-    margin-bottom: 2.25rem;
+    margin-top: 2.5rem;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   }
 
